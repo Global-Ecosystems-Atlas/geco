@@ -1,0 +1,32 @@
+Package: geco
+Type: Package
+Title: Global Ecosystems Atlas utilties and colour palettes
+Version: 0.1.0
+Authors@R: c(
+    person(given = "Alys R",
+           family = "Young",
+           role = c("aut", "cre"),
+           email = "alys.young@jcu.edu.au"),
+    person(given = "Nicholas",
+           family = "Murray",
+           role = 'aut'))
+Maintainer: Alys R. Young <alys.young@jcu.edu.au>
+Description: Convened by the Group on Earth Observations (GEO),
+    the Global Ecosystems Atlas is a cross-sector collaborative initiative 
+    to map and monitor the world's ecosystems, providing dynamic visualisations 
+    of natural environments. This package contains utilities and colour palettes
+    designed for the Global Ecosystems Atlas project, including look up tables 
+    for the Global Ecosystem Typology, pixel values used for the ecosystem
+    mapping, and color palettes for visualisation with ggplot.
+License: CC BY 4.0
+Encoding: UTF-8
+LazyData: true
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Suggests: 
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Imports: 
+    ggplot2,
+    RCurl,
+    utils

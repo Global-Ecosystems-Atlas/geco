@@ -1,0 +1,62 @@
+---
+output: github_document
+---
+
+<!-- README.md is generated from README.Rmd. Please edit that file -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.path = "man/figures/README-",
+  out.width = "100%"
+)
+```
+
+# geco
+
+<!-- badges: start -->
+<!-- badges: end -->
+
+Geco is the R colour package for Global ECOsystems mapping. The goal of geco is to provide easy access to the numeric values assigned to classes in the Global Ecosystem Typology and to colour palettes used in the Global Ecosystems Atlas. This package draws on information stored in the Global Ecosystem Typology [metadata repository](https://github.com/Global-Ecosystems-Atlas/metadata) hosted on github.
+
+Geco is currently under-development and we would appreciate feedback and notification of errors. 
+
+## Installation
+
+You can install the development version of geco from [GitHub](https://github.com/) with:
+
+``` r
+# install.packages("pak")
+pak::pak("Global-Ecosystems-Atlas/geco")
+```
+
+## Access pixel values and look up tables
+
+Geco provide seamless access to the numeric values assigned to classes in the Global Ecosystem Typology and tables to convert between ecosystem functional groups (EFGs, level 3), biomes (level 2), and realms (level 1). For example, to access the realm pixel values:
+
+```{r example}
+# Load the package
+library(geco)
+
+# Access the realm pixel values
+geco_realm_data()
+
+```
+
+To access the table with the full list of EFGs and their corresponding biomes and realms, and the pixel values, codes, and names for each of these levels:
+```{r cars}
+geco_lookup_df <- geco_lookup()
+
+head(geco_lookup_df)
+```
+
+
+## Colours
+
+You can also access the colour palettes developed by the Global Ecosystems Atlas. Palettes for the biomes and realms are not currently supported but will be soon. To access the colour palette for ecosystems:
+
+```{r pressure, echo = FALSE}
+geco_ecosystem(view = TRUE)
+```
+
