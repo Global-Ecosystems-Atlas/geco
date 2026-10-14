@@ -291,9 +291,8 @@ are nested, so `geco_discrete(4)` is the first four colours of
 <img src="man/figures/palette-discrete.png" alt="Ten discrete colours chosen to stay distinguishable under colour vision deficiency, labelled with their EFG codes" width="80%" />
 
 ``` r
-geco_discrete(4, naming_column = "efg_code")
-#>      T5.5      M1.4      S1.2     SM1.2 
-#> "#5E4300" "#C0B5FF" "#F2D918" "#008767"
+geco_discrete(4)
+#> [1] "#5E4300" "#C0B5FF" "#F2D918" "#008767"
 
 ggplot(mpg, aes(class, fill = class)) +
   geom_bar() +

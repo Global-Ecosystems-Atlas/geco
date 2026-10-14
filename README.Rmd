@@ -181,7 +181,7 @@ ggplot(faithfuld, aes(waiting, eruptions, fill = density)) +
 <img src="man/figures/palette-discrete.png" alt="Ten discrete colours chosen to stay distinguishable under colour vision deficiency, labelled with their EFG codes" width="80%" />
 
 ```{r discrete}
-geco_discrete(4, naming_column = "efg_code")
+geco_discrete(4)
 
 ggplot(mpg, aes(class, fill = class)) +
   geom_bar() +

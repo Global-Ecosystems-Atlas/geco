@@ -130,7 +130,7 @@ built.</p>
 <p>The functions <code>geco_{level}_data()</code> return a data frame
 with the names, codes, pixel values and colours of each class.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/geco_efg_data.html">geco_efg_data</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/headtail.html" class="external-link">head</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/geco_efg_data.html">geco_efg_data</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                                                  efg efg_code</span></span>
 <span><span class="co">#&gt; 1                                            No data   NODATA</span></span>
 <span><span class="co">#&gt; 2      T1.1 Tropical/Subtropical lowland rainforests     T1.1</span></span>
@@ -147,7 +147,7 @@ with the names, codes, pixel values and colours of each class.</p>
 <span><span class="co">#&gt; 3               2          False</span></span>
 <span><span class="co">#&gt; 4               3          False</span></span>
 <span></span>
-<span><span class="fu"><a href="../reference/geco_biome_data.html">geco_biome_data</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/headtail.html" class="external-link">head</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/geco_biome_data.html">geco_biome_data</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                                       biome biome_code</span></span>
 <span><span class="co">#&gt; 1                                   No data     NODATA</span></span>
 <span><span class="co">#&gt; 2           T1 Tropical-subtropical forests         T1</span></span>
@@ -164,7 +164,7 @@ with the names, codes, pixel values and colours of each class.</p>
 <span><span class="co">#&gt; 3                 2</span></span>
 <span><span class="co">#&gt; 4                 3</span></span>
 <span></span>
-<span><span class="fu"><a href="../reference/geco_realm_data.html">geco_realm_data</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/headtail.html" class="external-link">head</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/geco_realm_data.html">geco_realm_data</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                        realm realm_code              realm_name realm_hex_code</span></span>
 <span><span class="co">#&gt; 1                    No data     NODATA                 No data        #FFFFFF</span></span>
 <span><span class="co">#&gt; 2              T Terrestrial          T             Terrestrial        #3F8E33</span></span>
@@ -189,20 +189,53 @@ unique.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/geco_translate.html">geco_translate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">120</span><span class="op">)</span>, from <span class="op">=</span> <span class="st">"efg_pixel_value"</span>, to <span class="op">=</span> <span class="st">"biome_code"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "T1" "T1" "M1"</span></span></code></pre></div>
-<p><code>to</code> can also be a hex colour, such as
-<code>"efg_hex_code"</code>.</p>
+<p>You can also use <code><a href="../reference/geco_translate.html">geco_translate()</a></code> within a dyplr
+<code><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate()</a></code> to add new columns to a data frame. For example,
+to add the pixel value, name and realm of each EFG code:</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
+<span><span class="va">dat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  efg_code <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"T1.1"</span>, <span class="st">"T7.4"</span>, <span class="st">"M1.2"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">dat</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>efg_pixel_value <span class="op">=</span> <span class="fu"><a href="../reference/geco_translate.html">geco_translate</a></span><span class="op">(</span><span class="va">efg_code</span>, from <span class="op">=</span> <span class="st">"efg_code"</span>, to <span class="op">=</span> <span class="st">"efg_pixel_value"</span><span class="op">)</span>,</span>
+<span>         efg_name <span class="op">=</span> <span class="fu"><a href="../reference/geco_translate.html">geco_translate</a></span><span class="op">(</span><span class="va">efg_code</span>, from <span class="op">=</span> <span class="st">"efg_code"</span>, to <span class="op">=</span> <span class="st">"efg_name"</span><span class="op">)</span>,</span>
+<span>         realm_name <span class="op">=</span> <span class="fu"><a href="../reference/geco_translate.html">geco_translate</a></span><span class="op">(</span><span class="va">efg_code</span>, from <span class="op">=</span> <span class="st">"efg_code"</span>, to <span class="op">=</span> <span class="st">"realm_name"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   efg_code efg_pixel_value                                 efg_name  realm_name</span></span>
+<span><span class="co">#&gt; 1     T1.1               1 Tropical/Subtropical lowland rainforests Terrestrial</span></span>
+<span><span class="co">#&gt; 2     T7.4              49          Urban and industrial ecosystems Terrestrial</span></span>
+<span><span class="co">#&gt; 3     M1.2             121                             Kelp forests      Marine</span></span></code></pre></div>
 <p>Alternatively, <code><a href="../reference/geco_lookup.html">geco_lookup()</a></code> gives the biome and realm
 of every EFG, with the name, code and pixel value for each level. Use it
 to move between levels by joining the lookup table to your data. For
 example, to find the biome and realm of EFGs:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/geco_lookup.html">geco_lookup</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">efg_pixel_value</span> <span class="op"><a href="https://rspatial.github.io/terra/reference/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">efg_pixel_value</span>, <span class="va">efg_code</span>, <span class="va">biome_code</span>, <span class="va">realm_code</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   efg_pixel_value efg_code biome_code realm_code</span></span>
-<span><span class="co">#&gt; 1               1     T1.1         T1          T</span></span>
-<span><span class="co">#&gt; 2               2     T1.2         T1          T</span></span>
-<span><span class="co">#&gt; 3               3     T1.3         T1          T</span></span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">dat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  efg_code <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"T1.1"</span>, <span class="st">"T7.4"</span>, <span class="st">"M1.2"</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
+<span></span>
+<span><span class="va">dat</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="fu"><a href="../reference/geco_lookup.html">geco_lookup</a></span><span class="op">(</span><span class="op">)</span>, by <span class="op">=</span> <span class="st">"efg_code"</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   efg_code                                           efg</span></span>
+<span><span class="co">#&gt; 1     T1.1 T1.1 Tropical/Subtropical lowland rainforests</span></span>
+<span><span class="co">#&gt; 2     T7.4          T7.4 Urban and industrial ecosystems</span></span>
+<span><span class="co">#&gt; 3     M1.2                             M1.2 Kelp forests</span></span>
+<span><span class="co">#&gt;                                   efg_name efg_pixel_value</span></span>
+<span><span class="co">#&gt; 1 Tropical/Subtropical lowland rainforests               1</span></span>
+<span><span class="co">#&gt; 2          Urban and industrial ecosystems              49</span></span>
+<span><span class="co">#&gt; 3                             Kelp forests             121</span></span>
+<span><span class="co">#&gt;                             biome biome_code                   biome_name</span></span>
+<span><span class="co">#&gt; 1 T1 Tropical-subtropical forests         T1 Tropical-subtropical forests</span></span>
+<span><span class="co">#&gt; 2           T7 Intensive land-use         T7           Intensive land-use</span></span>
+<span><span class="co">#&gt; 3                 M1 Marine shelf         M1                 Marine shelf</span></span>
+<span><span class="co">#&gt;   biome_pixel_value         realm realm_code  realm_name realm_pixel_value</span></span>
+<span><span class="co">#&gt; 1                 1 T Terrestrial          T Terrestrial                 1</span></span>
+<span><span class="co">#&gt; 2                 7 T Terrestrial          T Terrestrial                 1</span></span>
+<span><span class="co">#&gt; 3                18      M Marine          M      Marine                 8</span></span>
+<span><span class="co">#&gt;   standalone_efg</span></span>
+<span><span class="co">#&gt; 1          False</span></span>
+<span><span class="co">#&gt; 2          False</span></span>
+<span><span class="co">#&gt; 3          False</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">
@@ -211,8 +244,8 @@ example, to find the biome and realm of EFGs:</p>
 <p>The functions <code>geco_{level}()</code> return the colours as a
 named vector of hex codes. By default the vector is named with the long
 class name:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/geco_efg.html">geco_efg</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/headtail.html" class="external-link">head</a></span><span class="op">(</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/geco_efg.html">geco_efg</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                                                      No data </span></span>
 <span><span class="co">#&gt;                                                    "#FFFFFF" </span></span>
 <span><span class="co">#&gt;                T1.1 Tropical/Subtropical lowland rainforests </span></span>
@@ -227,15 +260,31 @@ class name:</p>
 <span><span class="co">#&gt;                                                    "#006051"</span></span></code></pre></div>
 <p>You can name the vector with the class code or the pixel value
 instead, using <code>naming_column</code>:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/geco_efg.html">geco_efg</a></span><span class="op">(</span><span class="st">"efg_code"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/headtail.html" class="external-link">head</a></span><span class="op">(</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/geco_efg.html">geco_efg</a></span><span class="op">(</span><span class="st">"efg_code"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    NODATA      T1.1      T1.2      T1.3      T1.4      T2.1 </span></span>
 <span><span class="co">#&gt; "#FFFFFF" "#32A06B" "#52BC85" "#6FD9A1" "#8DF7BD" "#006051"</span></span>
 <span></span>
-<span><span class="fu"><a href="../reference/geco_efg.html">geco_efg</a></span><span class="op">(</span><span class="st">"efg_pixel_value"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/headtail.html" class="external-link">head</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/geco_efg.html">geco_efg</a></span><span class="op">(</span><span class="st">"efg_pixel_value"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt;         0         1         2         3         4         7 </span></span>
 <span><span class="co">#&gt; "#FFFFFF" "#32A06B" "#52BC85" "#6FD9A1" "#8DF7BD" "#006051"</span></span></code></pre></div>
-<p>The same works for biomes and realms.</p>
+<p>You can use this named vector directly in ggplot2 with
+<code><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html" class="external-link">scale_colour_manual()</a></code> or
+<code><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html" class="external-link">scale_fill_manual()</a></code>.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">dat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  biome_code <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"T1"</span>, <span class="st">"T4"</span>, <span class="st">"T5"</span>, <span class="st">"M1"</span>, <span class="st">"F1"</span><span class="op">)</span>,</span>
+<span>  x <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">5</span>,</span>
+<span>  y <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">5</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">dat</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, colour <span class="op">=</span> <span class="va">biome_code</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">5</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html" class="external-link">scale_colour_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="../reference/geco_biome.html">geco_biome</a></span><span class="op">(</span><span class="st">"biome_code"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> </span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_bw</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p><img src="geco_files/figure-html/ggplot0-1.png" class="r-plt" width="672"></p>
 </div>
 <div class="section level2">
 <h2 id="subsetting-by-biome-or-realm">Subsetting by biome or realm<a class="anchor" aria-label="anchor" href="#subsetting-by-biome-or-realm"></a>
@@ -244,7 +293,7 @@ instead, using <code>naming_column</code>:</p>
 and the biome colours with <code>realm</code>. Subsetting drops
 <code>NODATA</code> and <code>NOTREF</code>, which belong to no biome or
 realm.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/geco_efg.html">geco_efg</a></span><span class="op">(</span><span class="st">"efg_code"</span>, biome <span class="op">=</span> <span class="st">"T1"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;      T1.1      T1.2      T1.3      T1.4 </span></span>
 <span><span class="co">#&gt; "#32A06B" "#52BC85" "#6FD9A1" "#8DF7BD"</span></span></code></pre></div>
@@ -257,18 +306,18 @@ codes. The plot is drawn and the vector is also returned, so wrap the
 call in <code><a href="https://rdrr.io/r/base/invisible.html" class="external-link">invisible()</a></code> if you do not want the vector
 printed.</p>
 <p>Biomes and realms have few classes, so they are easy to read:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/geco_biome.html">geco_biome</a></span><span class="op">(</span>view <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/invisible.html" class="external-link">invisible</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="geco_files/figure-html/view-biome-1.png" class="r-plt" alt="Bar of tiles showing the colour and hex code of each of the 27 biomes and the two special classes" width="672"></p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/geco_realm.html">geco_realm</a></span><span class="op">(</span>view <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/invisible.html" class="external-link">invisible</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="geco_files/figure-html/view-realm-1.png" class="r-plt" alt="Tiles showing the colour and hex code of each of the 12 realms and the two special classes" width="672"></p>
 <p><code>geco_efg(view = TRUE)</code> also works, but it has 112 classes
 so the plot is large and the labels are small. Therefore we are not
 showing it here. A subset is easier to read, and the plot shows only the
 subset:</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/geco_efg.html">geco_efg</a></span><span class="op">(</span><span class="st">"efg_code"</span>, biome <span class="op">=</span> <span class="st">"T1"</span>, view <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/invisible.html" class="external-link">invisible</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/geco_efg.html">geco_efg</a></span><span class="op">(</span><span class="st">"efg_code"</span>, biome <span class="op">=</span> <span class="st">"F2"</span>, view <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/invisible.html" class="external-link">invisible</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="geco_files/figure-html/view-subset-1.png" class="r-plt" alt="Tiles showing the colour and hex code of the four EFGs in biome T1" width="672"></p>
 </div>
 <div class="section level2">
@@ -284,7 +333,7 @@ name.</p>
 <div class="section level3">
 <h3 id="efgs">EFGs<a class="anchor" aria-label="anchor" href="#efgs"></a>
 </h3>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  efg <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>    <span class="st">"T1.1 Tropical/Subtropical lowland rainforests"</span>,</span>
@@ -299,39 +348,32 @@ name.</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">5</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/scale_colour_efg.html">scale_colour_efg</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p><img src="geco_files/figure-html/ggplot-efg-1.png" class="r-plt" alt="Three points in a row coloured by EFG: lowland rainforest green, woodland orange and cropland pink" width="672"></p>
-<p>If your variable holds the class codes instead, set
-<code>naming_column</code>:</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<p>If your variable holds the class codes or pixels valuesinstead, set
+<code>naming_column</code>.</p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dat_code</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>efg_code <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"T1.1"</span>, <span class="st">"T4.4"</span>, <span class="st">"T7.1"</span><span class="op">)</span>, x <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">0</span>, times <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">dat_code</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, colour <span class="op">=</span> <span class="va">efg_code</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">5</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/scale_colour_efg.html">scale_colour_efg</a></span><span class="op">(</span>naming_column <span class="op">=</span> <span class="st">"efg_code"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="geco_files/figure-html/ggplot-efg-code-1.png" class="r-plt" alt="Three points in a row coloured by EFG code: T1.1, T4.4 and T7.1" width="672"></p>
-</div>
-<div class="section level3">
-<h3 id="fill-colours">Fill colours<a class="anchor" aria-label="anchor" href="#fill-colours"></a>
-</h3>
 <p><code><a href="../reference/scale_fill_efg.html">scale_fill_efg()</a></code>, <code><a href="../reference/scale_fill_biome.html">scale_fill_biome()</a></code> and
-<code><a href="../reference/scale_fill_realm.html">scale_fill_realm()</a></code> do the same for fills. The US spelling
-<code><a href="../reference/scale_colour_efg.html">scale_color_efg()</a></code> and its relatives are aliases of the
-<code>colour</code> versions.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code><a href="../reference/scale_fill_realm.html">scale_fill_realm()</a></code> do the same for fills.</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dat_bar</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>efg_code <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"T1.1"</span>, <span class="st">"T4.4"</span>, <span class="st">"T7.1"</span><span class="op">)</span>, n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">3</span>, <span class="fl">8</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">dat_bar</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">efg_code</span>, <span class="va">n</span>, fill <span class="op">=</span> <span class="va">efg_code</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html" class="external-link">geom_col</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/scale_fill_efg.html">scale_fill_efg</a></span><span class="op">(</span>naming_column <span class="op">=</span> <span class="st">"efg_code"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="geco_files/figure-html/ggplot-fill-1.png" class="r-plt" alt="Bar chart of three EFG codes with bars filled in the Atlas colour of each EFG" width="672"></p>
-</div>
-<div class="section level3">
-<h3 id="data-with-pixel-values">Data with pixel values<a class="anchor" aria-label="anchor" href="#data-with-pixel-values"></a>
-</h3>
-<p>Data from a raster usually holds pixel values rather than names. A
-pixel value is a number, but a colour scale for classes needs a discrete
-variable, so convert it to a factor. Otherwise ggplot2 treats it as
-continuous and gives an error.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="section level4">
+<h4 id="a-note-on-pixel-values">A note on pixel values<a class="anchor" aria-label="anchor" href="#a-note-on-pixel-values"></a>
+</h4>
+<p>Watch out if your data has the pixel value and it is being treated as
+a numeric. The colour scale for classes needs a discrete variable, so
+convert it to a factor first. Otherwise ggplot2 treats it as continuous
+variable and throws an error.</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dat_pixel</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>efg_pixel_value <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">25</span>, <span class="fl">46</span><span class="op">)</span>, x <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">0</span>, times <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">dat_pixel</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, colour <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">efg_pixel_value</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -339,11 +381,14 @@ continuous and gives an error.</p>
 <span>  <span class="fu"><a href="../reference/scale_colour_efg.html">scale_colour_efg</a></span><span class="op">(</span>naming_column <span class="op">=</span> <span class="st">"efg_pixel_value"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="geco_files/figure-html/ggplot-efg-pixel-1.png" class="r-plt" alt="Three points in a row coloured by EFG pixel value: 1, 25 and 46" width="672"></p>
 </div>
+</div>
 <div class="section level3">
-<h3 id="biomes">Biomes<a class="anchor" aria-label="anchor" href="#biomes"></a>
+<h3 id="biomes-and-realms">Biomes and realms<a class="anchor" aria-label="anchor" href="#biomes-and-realms"></a>
 </h3>
-<p>The biome scale works the same way.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<p>The biome and realm scale works the same way using
+<code><a href="../reference/scale_colour_biome.html">scale_colour_biome()</a></code> and <code><a href="../reference/scale_colour_realm.html">scale_colour_realm()</a></code>
+respectively.</p>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dat_biome</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  biome_code <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"T1"</span>, <span class="st">"T4"</span>, <span class="st">"T7"</span>, <span class="st">"M1"</span>, <span class="st">"F1"</span><span class="op">)</span>,</span>
 <span>  x <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">5</span>,</span>
@@ -354,21 +399,7 @@ continuous and gives an error.</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">5</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/scale_colour_biome.html">scale_colour_biome</a></span><span class="op">(</span>naming_column <span class="op">=</span> <span class="st">"biome_code"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="geco_files/figure-html/ggplot-biome-1.png" class="r-plt" alt="Five points in a row coloured by biome code: T1, T4, T7, M1 and F1" width="672"></p>
-<p>And with pixel values:</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/geco_biome_data.html">geco_biome_data</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">biome_code</span> <span class="op"><a href="https://rspatial.github.io/terra/reference/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"T1"</span>, <span class="st">"T4"</span>, <span class="st">"T7"</span>, <span class="st">"M1"</span>, <span class="st">"F1"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">biome_pixel_value</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/row_number.html" class="external-link">row_number</a></span><span class="op">(</span><span class="op">)</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">0</span>, times <span class="op">=</span> <span class="fl">5</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, colour <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">biome_pixel_value</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">5</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="../reference/scale_colour_biome.html">scale_colour_biome</a></span><span class="op">(</span>naming_column <span class="op">=</span> <span class="st">"biome_pixel_value"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="geco_files/figure-html/ggplot-biome-pixel-1.png" class="r-plt" alt="Five points in a row coloured by biome pixel value" width="672"></p>
-</div>
-<div class="section level3">
-<h3 id="realms">Realms<a class="anchor" aria-label="anchor" href="#realms"></a>
-</h3>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dat_realm</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  realm_code <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"T"</span>, <span class="st">"F"</span>, <span class="st">"M"</span>, <span class="st">"TF"</span><span class="op">)</span>,</span>
 <span>  x <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">4</span>,</span>
@@ -379,18 +410,6 @@ continuous and gives an error.</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">5</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/scale_colour_realm.html">scale_colour_realm</a></span><span class="op">(</span>naming_column <span class="op">=</span> <span class="st">"realm_code"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="geco_files/figure-html/ggplot-realm-1.png" class="r-plt" alt="Four points in a row coloured by realm code: T, F, M and TF" width="672"></p>
-<p>And with pixel values:</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/geco_realm_data.html">geco_realm_data</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">realm_code</span> <span class="op"><a href="https://rspatial.github.io/terra/reference/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"T"</span>, <span class="st">"F"</span>, <span class="st">"M"</span>, <span class="st">"TF"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">realm_pixel_value</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/row_number.html" class="external-link">row_number</a></span><span class="op">(</span><span class="op">)</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">0</span>, times <span class="op">=</span> <span class="fl">4</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, colour <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">realm_pixel_value</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">5</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="../reference/scale_colour_realm.html">scale_colour_realm</a></span><span class="op">(</span>naming_column <span class="op">=</span> <span class="st">"realm_pixel_value"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="geco_files/figure-html/ggplot-realm-pixel-1.png" class="r-plt" alt="Four points in a row coloured by realm pixel value" width="672"></p>
-<p>The legend only lists the classes in your data, even though the
-palette contains all of them.</p>
 </div>
 </div>
 <div class="section level2">
@@ -398,10 +417,9 @@ palette contains all of them.</p>
 </h2>
 <p><code><a href="../reference/geco_coltab.html">geco_coltab()</a></code> returns the colours as a table of pixel
 values and red, green, blue and alpha levels (0 to 255), the form raster
-software uses to colour a map. It is a plain data frame, so
-<code>geco</code> does not depend on any raster package.</p>
+software uses to colour a map.</p>
 <div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/geco_coltab.html">geco_coltab</a></span><span class="op">(</span><span class="st">"efg"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/headtail.html" class="external-link">head</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/geco_coltab.html">geco_coltab</a></span><span class="op">(</span><span class="st">"efg"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
 <span><span class="co">#&gt;   value red green blue alpha</span></span>
 <span><span class="co">#&gt; 1     0 255   255  255   255</span></span>
 <span><span class="co">#&gt; 2     1  50   160  107   255</span></span>
@@ -410,42 +428,41 @@ software uses to colour a map. It is a plain data frame, so
 <div class="section level2">
 <h2 id="colour-ramps">Colour ramps<a class="anchor" aria-label="anchor" href="#colour-ramps"></a>
 </h2>
+<p>There are also a series of other colour palettes available for
+continuous and discrete variables which are not EFGs, biomes, or realms.
+All these palettes use colours associated with EFGs, so they provide
+consistency in the visualisations.</p>
 <p>The functions <code><a href="../reference/geco_ramp.html">geco_blue()</a></code>, <code><a href="../reference/geco_ramp.html">geco_purple()</a></code>,
 <code><a href="../reference/geco_ramp.html">geco_green()</a></code> and <code><a href="../reference/geco_ramp.html">geco_orange()</a></code> return a ramp
 of <code>n</code> colours between the colours of two EFGs, for example
 blue runs from M3.1 to M3.7. Use <code>reverse = TRUE</code> to flip a
-ramp.</p>
+ramp. You can also use <code><a href="../reference/geco_ramp.html">geco_ramp()</a></code> and specific the colour
+palette name that you want.</p>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/geco_ramp.html">geco_blue</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "#1B7693" "#5694AD" "#83B4C7" "#AFD5E3" "#DBF7FF"</span></span></code></pre></div>
-<p>For a continuous variable, use <code><a href="../reference/scale_geco_c.html">scale_fill_geco_c()</a></code> or
-<code><a href="../reference/scale_geco_c.html">scale_colour_geco_c()</a></code> (<code><a href="../reference/scale_geco_c.html">scale_color_geco_c()</a></code>
-also works) and choose the ramp by name.</p>
 <div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/geco_ramp.html">geco_ramp</a></span><span class="op">(</span><span class="st">"orange"</span>, <span class="fl">3</span>, reverse <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "#FFD21C" "#FFA10B" "#FF6B00"</span></span></code></pre></div>
+<p>For a continuous variable, use <code><a href="../reference/scale_geco_c.html">scale_fill_geco_c()</a></code> or
+<code><a href="../reference/scale_geco_c.html">scale_colour_geco_c()</a></code> and choose the ramp by name.</p>
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">faithfuld</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">waiting</span>, <span class="va">eruptions</span>, fill <span class="op">=</span> <span class="va">density</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_tile.html" class="external-link">geom_raster</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/scale_geco_c.html">scale_fill_geco_c</a></span><span class="op">(</span><span class="st">"purple"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="geco_files/figure-html/ramps-scale-1.png" class="r-plt" alt="Raster of eruption density filled with a purple colour ramp from dark to light" width="672"></p>
-</div>
-<div class="section level2">
-<h2 id="a-discrete-palette-for-colour-vision-deficiency">A discrete palette for colour vision deficiency<a class="anchor" aria-label="anchor" href="#a-discrete-palette-for-colour-vision-deficiency"></a>
-</h2>
 <p><code><a href="../reference/geco_discrete.html">geco_discrete()</a></code> returns up to 10 EFG colours chosen to
 stay distinguishable under simulated colour vision deficiency as well as
 normal vision. The palettes are nested: <code>geco_discrete(4)</code> is
 the first four colours of <code>geco_discrete(10)</code>, so adding a
-category never changes the colours you already use. The colours near the
-end of the palette are closer together than the first ones, so use fewer
-colours when you can.</p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/geco_discrete.html">geco_discrete</a></span><span class="op">(</span><span class="fl">4</span>, naming_column <span class="op">=</span> <span class="st">"efg_code"</span><span class="op">)</span></span>
-<span><span class="co">#&gt;      T5.5      M1.4      S1.2     SM1.2 </span></span>
-<span><span class="co">#&gt; "#5E4300" "#C0B5FF" "#F2D918" "#008767"</span></span></code></pre></div>
-<p>The discrete scales <code><a href="../reference/scale_geco_d.html">scale_fill_geco_d()</a></code> and
-<code><a href="../reference/scale_geco_d.html">scale_colour_geco_d()</a></code> (and
-<code><a href="../reference/scale_geco_d.html">scale_color_geco_d()</a></code>) give a variable with k levels the
-first k colours.</p>
+category never changes the colours you already use.</p>
 <div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/geco_discrete.html">geco_discrete</a></span><span class="op">(</span><span class="fl">4</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "#5E4300" "#C0B5FF" "#F2D918" "#008767"</span></span></code></pre></div>
+<p>The discrete scales <code><a href="../reference/scale_geco_d.html">scale_fill_geco_d()</a></code> and
+<code><a href="../reference/scale_geco_d.html">scale_colour_geco_d()</a></code> give a variable with k levels the
+first k colours.</p>
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">mpg</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">class</span>, fill <span class="op">=</span> <span class="va">class</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html" class="external-link">geom_bar</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="../reference/scale_geco_d.html">scale_fill_geco_d</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
@@ -463,8 +480,8 @@ offline.</p>
 bundled. To pin a version explicitly, set <code>version</code>. The
 version is the name of the folder in the repository, written with
 underscores:</p>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/geco_efg_data.html">geco_efg_data</a></span><span class="op">(</span>version <span class="op">=</span> <span class="st">"v1_0_0"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/headtail.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/geco_efg_data.html">geco_efg_data</a></span><span class="op">(</span>version <span class="op">=</span> <span class="st">"v1_0_0"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                                                  efg efg_code</span></span>
 <span><span class="co">#&gt; 1                                            No data   NODATA</span></span>
 <span><span class="co">#&gt; 2      T1.1 Tropical/Subtropical lowland rainforests     T1.1</span></span>
@@ -479,14 +496,14 @@ underscores:</p>
 <span><span class="co">#&gt; 3               2          False</span></span></code></pre></div>
 <p>See which versions are available with
 <code><a href="../reference/geco_versions.html">geco_versions()</a></code>:</p>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/geco_versions.html">geco_versions</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "v1_0_0"</span></span></code></pre></div>
 <p>If the Atlas has released something newer than your installed
 <code>geco</code>, use <code>version = "latest"</code> to download the
 most recent files from the repository. This needs an internet
 connection.</p>
-<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/geco_efg_data.html">geco_efg_data</a></span><span class="op">(</span>version <span class="op">=</span> <span class="st">"latest"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
