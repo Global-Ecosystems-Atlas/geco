@@ -2,9 +2,12 @@
 % Please edit documentation in R/colours.R
 \name{scale_colour_realm}
 \alias{scale_colour_realm}
+\alias{scale_color_realm}
 \title{Setup realm colour palette for ggplot2}
 \usage{
 scale_colour_realm(..., naming_column = "realm", version = NULL)
+
+scale_color_realm(..., naming_column = "realm", version = NULL)
 }
 \arguments{
 \item{...}{additional arguments to pass to scale_colour_manual}

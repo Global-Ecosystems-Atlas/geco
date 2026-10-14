@@ -2,16 +2,21 @@
 % Please edit documentation in R/colours.R
 \name{scale_colour_efg}
 \alias{scale_colour_efg}
+\alias{scale_color_efg}
 \title{Setup colour palette for ggplot2}
 \usage{
 scale_colour_efg(..., naming_column = "efg", version = NULL)
+
+scale_color_efg(..., naming_column = "efg", version = NULL)
 }
 \arguments{
 \item{...}{additional arguments to pass to scale_colour_manual}
 
 \item{naming_column}{A character with the name of the column in the ecosystems
 dataframe that contains the class names to become the names of the vector. The
-options are \code{"efg"}, \code{"efg_name"}, \code{"efg_code"} or \code{"efg_pixel_value"}.}
+options are \code{"efg"}, \code{"efg_name"}, \code{"efg_code"} or \code{"efg_pixel_value"}.
+\code{"efg_pixel_value"} only works if the plotted variable is a factor or character,
+not an integer.}
 
 \item{version}{\code{NULL}, or a character with the name of a version folder of the
 metadata repository, for example \code{"v1_0_0"} (note the underscores).
