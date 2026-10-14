@@ -206,7 +206,7 @@ geco_efg <- function(naming_column = c("efg", "efg_name", "efg_code", "efg_pixel
     plot_geco_palette(dat, naming_column, "efg_hex_code",
                       title = "Global Ecosystems Atlas ecosystem colours",
                       subtitle = describe_geco_subset(biome, realm),
-                      y_label = "Ecosystems",
+                      y_label = "Ecosystem Functional Groups (EFGs)",
                       text_size = if (many_classes) 1 else 3,
                       axis_text_size = if (many_classes) 4 else 8)
   }
