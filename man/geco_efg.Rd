@@ -7,6 +7,9 @@
 geco_efg(
   naming_column = c("efg", "efg_name", "efg_code", "efg_pixel_value"),
   view = FALSE,
+  biome = NULL,
+  realm = NULL,
+  include_special = TRUE,
   version = NULL
 )
 }
@@ -15,7 +18,20 @@ geco_efg(
 dataframe that contains the class names to become the names of the vector. The
 options are \code{"efg"}, \code{"efg_name"}, \code{"efg_code"} or \code{"efg_pixel_value"}.}
 
-\item{view}{if TRUE, plots the ecosystem colours with the hex codes.}
+\item{view}{if TRUE, plots the ecosystem colours with the hex codes. If \code{biome}
+or \code{realm} is set, only those ecosystems are plotted.}
+
+\item{biome}{\code{NULL} (all biomes, the default) or a character vector of biome
+codes, for example \code{"T1"}, to return only the ecosystems in those biomes. See
+\code{geco_biome("biome_code")} for the codes.}
+
+\item{realm}{\code{NULL} (all realms, the default) or a character vector of realm
+codes, for example \code{"T"}, to return only the ecosystems in those realms. If both
+\code{biome} and \code{realm} are set, an ecosystem must be in both.}
+
+\item{include_special}{If \code{TRUE} (the default), the \code{NODATA} and \code{NOTREF}
+classes are included. They belong to no biome or realm, so they are always
+dropped when \code{biome} or \code{realm} is set.}
 
 \item{version}{\code{NULL}, or a character with the name of a version folder of the
 metadata repository, for example \code{"v1_0_0"} (note the underscores).
@@ -30,7 +46,8 @@ This needs an internet connection and may differ from the bundled data.
 }
 \value{
 a named vector of hex codes for the Global Ecosystems Atlas ecosystem colour
-palette. It includes the \code{NODATA} and \code{NOTREF} classes, both white.
+palette. Unless dropped with \code{include_special} or by subsetting, it includes the
+\code{NODATA} and \code{NOTREF} classes, both white.
 }
 \description{
 Get the Global Ecosystems Atlas ecosystem colour palette
@@ -38,4 +55,11 @@ Get the Global Ecosystems Atlas ecosystem colour palette
 \examples{
 geco_efg()
 geco_efg("efg_code")
+
+# Only the ecosystems of one biome, or of one realm
+geco_efg("efg_code", biome = "T1")
+geco_efg("efg_code", realm = "T")
+
+# Without the NODATA and NOTREF classes
+geco_efg("efg_code", include_special = FALSE) |> head()
 }

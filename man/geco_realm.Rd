@@ -7,6 +7,7 @@
 geco_realm(
   naming_column = c("realm", "realm_name", "realm_code", "realm_pixel_value"),
   view = FALSE,
+  include_special = TRUE,
   version = NULL
 )
 }
@@ -16,6 +17,10 @@ dataframe that contains the class names to become the names of the vector. The
 options are \code{"realm"}, \code{"realm_name"}, \code{"realm_code"} or \code{"realm_pixel_value"}.}
 
 \item{view}{if TRUE, plots the realm colours with the hex codes.}
+
+\item{include_special}{If \code{TRUE} (the default), the \code{NODATA} and \code{NOTREF}
+classes are included. They belong to no biome or realm, so they are always
+dropped when \code{biome} or \code{realm} is set.}
 
 \item{version}{\code{NULL}, or a character with the name of a version folder of the
 metadata repository, for example \code{"v1_0_0"} (note the underscores).
@@ -30,12 +35,13 @@ This needs an internet connection and may differ from the bundled data.
 }
 \value{
 a named vector of hex codes for the Global Ecosystems Atlas realm colour
-palette. It includes the \code{NODATA} and \code{NOTREF} classes, both white.
+palette. Unless dropped with \code{include_special}, it includes the \code{NODATA} and
+\code{NOTREF} classes, both white.
 }
 \description{
 Get the Global Ecosystems Atlas realm colour palette
 }
 \examples{
 geco_realm()
-geco_realm("realm_code")
+geco_realm("realm_code", include_special = FALSE)
 }

@@ -15,6 +15,15 @@
 * `geco_biome()`, `geco_realm()`, `scale_colour_biome()` and `scale_colour_realm()` give the biome and realm colour palettes as named vectors and ggplot2 colour scales, matching the functions for EFGs.
 * The `version` argument of the data, palette and scale functions selects a version folder of the metadata repository, such as `"v1_0_0"`.
 * Added a "Getting started" vignette.
+* `scale_fill_efg()`, `scale_fill_biome()` and `scale_fill_realm()` add fill scales.
+* `geco_coltab()` returns colour tables (value, red, green, blue, alpha) for raster packages, with no extra dependency.
+* `geco_translate()` translates a vector between pixel values, codes, names and hex colours, and from finer to coarser levels.
+* `geco_efg()`, `geco_biome()` and `geco_realm()` gain `include_special` to drop `NODATA` and `NOTREF`.
+* `geco_efg()` gains `biome` and `realm`, and `geco_biome()` gains `realm`, to subset the palette and the `view` plot.
+* `geco_blue()`, `geco_purple()`, `geco_green()` and `geco_orange()` (and `geco_ramp()`) return continuous colour ramps built from the colours of Atlas EFGs, with a `reverse` option.
+* `scale_fill_geco_c()`, `scale_colour_geco_c()` and `scale_color_geco_c()` apply the colour ramps as continuous ggplot2 scales.
+* `geco_discrete()` returns nested discrete palettes of EFG colours chosen to stay distinguishable under simulated colour vision deficiency, with `scale_fill_geco_d()`, `scale_colour_geco_d()` and `scale_color_geco_d()` for ggplot2.
+
 
 ## Minor improvements and fixes
 

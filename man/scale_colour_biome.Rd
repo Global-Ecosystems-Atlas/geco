@@ -2,9 +2,12 @@
 % Please edit documentation in R/colours.R
 \name{scale_colour_biome}
 \alias{scale_colour_biome}
+\alias{scale_color_biome}
 \title{Setup biome colour palette for ggplot2}
 \usage{
 scale_colour_biome(..., naming_column = "biome", version = NULL)
+
+scale_color_biome(..., naming_column = "biome", version = NULL)
 }
 \arguments{
 \item{...}{additional arguments to pass to scale_colour_manual}

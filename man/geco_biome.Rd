@@ -7,6 +7,8 @@
 geco_biome(
   naming_column = c("biome", "biome_name", "biome_code", "biome_pixel_value"),
   view = FALSE,
+  realm = NULL,
+  include_special = TRUE,
   version = NULL
 )
 }
@@ -15,7 +17,16 @@ geco_biome(
 dataframe that contains the class names to become the names of the vector. The
 options are \code{"biome"}, \code{"biome_name"}, \code{"biome_code"} or \code{"biome_pixel_value"}.}
 
-\item{view}{if TRUE, plots the biome colours with the hex codes.}
+\item{view}{if TRUE, plots the biome colours with the hex codes. If \code{realm} is
+set, only those biomes are plotted.}
+
+\item{realm}{\code{NULL} (all realms, the default) or a character vector of realm
+codes, for example \code{"T"}, to return only the biomes in those realms. See
+\code{geco_realm("realm_code")} for the codes.}
+
+\item{include_special}{If \code{TRUE} (the default), the \code{NODATA} and \code{NOTREF}
+classes are included. They belong to no biome or realm, so they are always
+dropped when \code{biome} or \code{realm} is set.}
 
 \item{version}{\code{NULL}, or a character with the name of a version folder of the
 metadata repository, for example \code{"v1_0_0"} (note the underscores).
@@ -30,7 +41,8 @@ This needs an internet connection and may differ from the bundled data.
 }
 \value{
 a named vector of hex codes for the Global Ecosystems Atlas biome colour
-palette. It includes the \code{NODATA} and \code{NOTREF} classes, both white.
+palette. Unless dropped with \code{include_special} or by subsetting, it includes the
+\code{NODATA} and \code{NOTREF} classes, both white.
 }
 \description{
 Get the Global Ecosystems Atlas biome colour palette
@@ -38,4 +50,7 @@ Get the Global Ecosystems Atlas biome colour palette
 \examples{
 geco_biome()
 geco_biome("biome_code")
+
+# Only the biomes of one realm
+geco_biome("biome_code", realm = "T")
 }
