@@ -4,16 +4,36 @@
 \alias{geco_lookup}
 \title{Get the Global Ecosystems Atlas look up table}
 \usage{
-geco_lookup(url = NULL)
+geco_lookup(version = NULL, base_url = geco_default_base_url)
 }
 \arguments{
-\item{url}{The url to the look up table. If NULL, it will use the default url for the look up table in the Global Ecosystems Atlas metadata repository at https://raw.github.com/Global-Ecosystems-Atlas/metadata/main/pixel-values/all_pixelvalues.csv. The url must be a csv file with the same format as the default url. This is a backup argument incase the github url changes before we can update the package.}
+\item{version}{\code{NULL}, or a character with the name of a version folder of the
+metadata repository, for example \code{"v1_0_0"} (note the underscores).
+\itemize{
+\item \code{NULL} (the default) uses the newest version bundled with the package. This
+works offline and gives the same result for a given version of \code{geco}.
+\item \code{"latest"} downloads the most recent files from the metadata repository.
+This needs an internet connection and may differ from the bundled data.
+\item Any other version folder name is read from the package if it is bundled
+(see \code{\link[=geco_versions]{geco_versions()}}), and downloaded otherwise.
+}}
+
+\item{base_url}{A character with the base url of the metadata repository. It is only
+used when files are downloaded. Files are read from
+\verb{<base_url>/colour_palettes/<version>/} and \verb{<base_url>/pixel_values/<version>/}.
+This is a backup argument in case the repository moves before the package is
+updated.}
 }
 \value{
-A dataframe
+A data frame with one row per EFG, including the \code{NODATA} and \code{NOTREF} rows.
+Columns are \code{efg}, \code{efg_code}, \code{efg_name}, \code{efg_pixel_value}, the same four columns
+for \code{biome} and \code{realm}, and \code{standalone_efg}.
 }
 \description{
-This function returns a dataframe with all the ecosystem functional groups, biomes, realms and pixel values from the Global Ecosystems Typology and Global Ecosystems Atlas.
+Returns a data frame with the EFG, biome and realm names, codes and pixel
+values from the Global Ecosystem Typology and the Global Ecosystems Atlas. It
+contains no colours; see \code{\link[=geco_efg_data]{geco_efg_data()}}, \code{\link[=geco_biome_data]{geco_biome_data()}} and
+\code{\link[=geco_realm_data]{geco_realm_data()}}.
 }
 \examples{
 geco_lookup()

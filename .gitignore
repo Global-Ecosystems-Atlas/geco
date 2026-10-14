@@ -5,3 +5,13 @@
 .httr-oauth
 .DS_Store
 .quarto
+colours_1.pdf
+colours_1.png
+colours_1.tif
+colours_2.pdf
+colours_2.png
+colours_2.tif
+inst/doc
+vignettes/*.html
+/doc/
+/Meta/
