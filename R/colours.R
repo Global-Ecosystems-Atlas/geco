@@ -1,15 +1,3 @@
-#' Global Ecosystems Atlas brand colours
-#'
-#' There hues used as the Global Ecosystems Atlas brand hues, in six different shades. The darkest (shade = 100) colours are the defaults, with the lighter shades to use as secondary colours.
-geco_palettes <- list(geco_brand_100 = c("#75780f", '#002947', "#360305"),
-                       geco_brand_75 = c("#9E9E4B", "#495D72", "#783431"),
-                       geco_brand_60 = c("#BDBD57", "#668091", "#A34D4A"),
-                       geco_brand_45 = c("#DAD670", "#8E9CA7", "#BD756E"),
-                       geco_brand_35 = c("#F0ED94", "#AEB8C1", "#D88C85"),
-                       geco_brand_20 = c("#FDFFBD", "#D1D6D9", "#EDB8B4"),
-                       geco_brand_5  = c("#FFFFE1", "#F2F2F2", "#FFF1E8"))
-
-
 #' Turn information in a dataframe into a named vector
 #' @description The function takes two columns from a dataframe and creates a named vector for use as a column palette
 #'
@@ -28,8 +16,6 @@ geco_palettes <- list(geco_brand_100 = c("#75780f", '#002947', "#360305"),
 #' colour_column = "colour")
 make_palette_vector <- function(dat, class_column, colour_column){
 
-  # Add a check the class column and the colour column are names of columns in the dataframe
-
   vect_palette <- as.character(dat[[colour_column]])
   names(vect_palette) <- dat[[class_column]]
 
@@ -37,114 +23,168 @@ make_palette_vector <- function(dat, class_column, colour_column){
 }
 
 
-#' Get the Global Ecosystems Atlas brand colours
+#' Plot a palette as a tile chart (internal helper)
 #'
-#' @param shade Shade of the colour where 100 is the darkest and 5 is the lightest. The options are 5, 20, 35, 45, 60, 75, or 100
-#' @param view if TRUE, plots the brand colour in various shades with the hex codes.
-#' @param colour A character with the name of the colour to return. The options are "Green", "Blue", or "Maroon". If NULL, it will return all three colours for the specified shade.
-#' @return A vector of hex codes for the Global Ecosystems Atlas brand colours
-#' @importFrom ggplot2 ggplot geom_tile geom_text aes scale_fill_identity theme_bw labs
-#' @export
-#' @examples
-#' geco_brand()
-#' geco_brand(20)
-#' geco_brand(view = TRUE)
-geco_brand <- function(shade = 100, colour = NULL, view = FALSE){
-
-  if (view) {
-    dat <- data.frame(hex_code = unlist(geco_palettes),
-                      shade = rep(c(100, 75, 60, 45, 35, 20, 5), each = 3),
-                      colour = rep(c("Green", "Blue", "Maroon"), times = 7))
-    text_col <- ifelse(dat$shade %in% c(100, 75, 60), "white", "black")
-    shade_levels <- unique(dat$shade)
-    p <- ggplot(dat, aes(x = colour, y = factor(shade, levels = shade_levels), fill = hex_code)) +
-      geom_tile() +
-      geom_text(aes(label = hex_code), colour = text_col, size = 3) +
-      scale_fill_identity() +
-      labs(title = "Global Ecosystems Atlas Brand Colours",
-           x = "",
-           y = "Shade") +
-      theme_bw()
-    print(p)
-  }
-
-  if (!shade %in% c(5, 20, 35, 45, 60, 75, 100)) stop("Shade must be one of 5, 20, 35, 45, 60, 75, or 100")
-
-  output_pal <- geco_palettes[[paste0("geco_brand_", shade)]]
-  # names(output_pal) <- c('Green', 'Blue', 'Maroon')
-
-  if (!any(colour %in% c("Green", "Blue", "Maroon") || is.null(colour))) stop("Colour must be one of 'Green', 'Blue', or 'Maroon' to return one colour, or NULL to return all three")
-
-  if(!is.null(colour)){
-    if(colour %in% c("Green", "Blue", "Maroon")){
-      idx <- switch(colour,
-                    "Green" = 1,
-                    "Blue" = 2,
-                    "Maroon" = 3)
-      output_pal <- output_pal[idx]
-
-    }
-  }
-  return(output_pal)
-
+#' Rows are plotted in the order they appear in `dat`, first row at the top.
+#' @noRd
+plot_geco_palette <- function(dat, name_column, hex_column, title, y_label,
+                              text_size = 3, axis_text_size = 8) {
+  
+  names_chr <- as.character(dat[[name_column]])
+  plot_data <- data.frame(
+    name = factor(names_chr, levels = rev(unique(names_chr))),
+    hex_code = dat[[hex_column]],
+    x = 1
+  )
+  
+  p <- ggplot(plot_data, aes(x = .data$x, y = .data$name, fill = .data$hex_code)) +
+    geom_tile() +
+    geom_text(aes(label = .data$hex_code), colour = "black", size = text_size) +
+    scale_fill_identity() +
+    labs(title = title, x = "", y = y_label) +
+    theme_bw() +
+    theme(axis.text.y = element_text(size = axis_text_size),
+          axis.text.x = element_blank(),
+          axis.title.x = element_blank(),
+          axis.ticks.x = element_blank())
+  
+  print(p)
+  invisible(p)
 }
+
 
 #' Get the Global Ecosystems Atlas ecosystem colour palette
 #'
-#' @param naming_column A character with the name of the column in the ecosystems dataframe that contains the class names to become the names of the vector. The options are "EFG", "EFG_Name", or "EFG_Code"
+#' @param naming_column A character with the name of the column in the ecosystems
+#'   dataframe that contains the class names to become the names of the vector. The
+#'   options are `"efg"`, `"efg_name"`, `"efg_code"` or `"efg_pixel_value"`.
 #' @param view if TRUE, plots the ecosystem colours with the hex codes.
+#' @inheritParams geco_efg_data
 #'
-#' @return a named vector of hex codes for the Global Ecosystems Atlas ecosystem colour palette
+#' @return a named vector of hex codes for the Global Ecosystems Atlas ecosystem colour
+#'   palette. It includes the `NODATA` and `NOTREF` classes, both white.
 #'
 #' @importFrom ggplot2 ggplot geom_tile geom_text scale_fill_identity labs theme_bw theme element_text element_blank aes
+#' @importFrom rlang .data
 #'
 #' @export
 #' @examples
-#' geco_ecosystem()
-#' geco_ecosystem("EFG_Code")
-geco_ecosystem <- function(naming_column = "EFG", view = FALSE){
+#' geco_efg()
+#' geco_efg("efg_code")
+geco_efg <- function(naming_column = c("efg", "efg_name", "efg_code", "efg_pixel_value"),
+                     view = FALSE,
+                     version = NULL) {
 
-  if(!naming_column %in% c("EFG", "EFG_Name", "EFG_Code", "PixelValue")) stop("Naming column must be one of 'EFG', 'EFG_Name', or 'EFG_Code'")
+  naming_column <- rlang::arg_match(naming_column)
+  check_bool(view)
 
-  dat <- geco_ecosystem_data()
-  vect <- make_palette_vector(dat, naming_column, "HexCode")
-
+  dat <- geco_efg_data(version = version)
+  vect <- make_palette_vector(dat, naming_column, "efg_hex_code")
 
   if (view) {
-    dat2 <- data.frame(name = dat[, {{ naming_column }}],
-                       hex_code = dat[, "HexCode"],
-                       x = 1)
-
-    ggplot(dat2, aes(x = x, y = name, fill = hex_code)) +
-      geom_tile() +
-      geom_text(aes(label = hex_code), colour = "black", size = 1) +
-      scale_fill_identity() +
-      labs(title = "Global Ecosystems Atlas ecosystem colours",
-           x = "",
-           y = "Ecosystems") +
-      theme_bw() +
-      theme(axis.text.y = element_text(size = 4),
-            axis.text.x = element_blank(),
-            axis.title.x = element_blank(),
-            axis.ticks.x = element_blank())
+    plot_geco_palette(dat, naming_column, "efg_hex_code",
+                      title = "Global Ecosystems Atlas ecosystem colours",
+                      y_label = "Ecosystems",
+                      text_size = 1, axis_text_size = 4)
   }
-
 
   return(vect)
 }
 
 
+
+#' Get the Global Ecosystems Atlas biome colour palette
+#'
+#' @param naming_column A character with the name of the column in the biome
+#'   dataframe that contains the class names to become the names of the vector. The
+#'   options are `"biome"`, `"biome_name"`, `"biome_code"` or `"biome_pixel_value"`.
+#' @param view if TRUE, plots the biome colours with the hex codes.
+#' @inheritParams geco_efg_data
+#'
+#' @return a named vector of hex codes for the Global Ecosystems Atlas biome colour
+#'   palette. It includes the `NODATA` and `NOTREF` classes, both white.
+#'
+#' @importFrom ggplot2 ggplot geom_tile geom_text scale_fill_identity labs theme_bw theme element_text element_blank aes
+#' @importFrom rlang .data
+#'
+#' @export
+#' @examples
+#' geco_biome()
+#' geco_biome("biome_code")
+geco_biome <- function(naming_column = c("biome", "biome_name", "biome_code", "biome_pixel_value"),
+                       view = FALSE,
+                       version = NULL) {
+  
+  naming_column <- rlang::arg_match(naming_column)
+  check_bool(view)
+  
+  dat <- geco_biome_data(version = version)
+  vect <- make_palette_vector(dat, naming_column, "biome_hex_code")
+  
+  if (view) {
+    plot_geco_palette(dat, naming_column, "biome_hex_code",
+                      title = "Global Ecosystems Atlas biome colours",
+                      y_label = "Biomes")
+  }
+  
+  return(vect)
+}
+
+
+#' Get the Global Ecosystems Atlas realm colour palette
+#'
+#' @param naming_column A character with the name of the column in the realm
+#'   dataframe that contains the class names to become the names of the vector. The
+#'   options are `"realm"`, `"realm_name"`, `"realm_code"` or `"realm_pixel_value"`.
+#' @param view if TRUE, plots the realm colours with the hex codes.
+#' @inheritParams geco_efg_data
+#'
+#' @return a named vector of hex codes for the Global Ecosystems Atlas realm colour
+#'   palette. It includes the `NODATA` and `NOTREF` classes, both white.
+#'
+#' @importFrom ggplot2 ggplot geom_tile geom_text scale_fill_identity labs theme_bw theme element_text element_blank aes
+#' @importFrom rlang .data
+#'
+#' @export
+#' @examples
+#' geco_realm()
+#' geco_realm("realm_code")
+geco_realm <- function(naming_column = c("realm", "realm_name", "realm_code", "realm_pixel_value"),
+                       view = FALSE,
+                       version = NULL) {
+  
+  naming_column <- rlang::arg_match(naming_column)
+  check_bool(view)
+  
+  dat <- geco_realm_data(version = version)
+  vect <- make_palette_vector(dat, naming_column, "realm_hex_code")
+  
+  if (view) {
+    plot_geco_palette(dat, naming_column, "realm_hex_code",
+                      title = "Global Ecosystems Atlas realm colours",
+                      y_label = "Realms",
+                      text_size = 4, axis_text_size = 10)
+  }
+  
+  return(vect)
+}
+
 #' Setup colour palette for ggplot2
 #'
-#' @param naming_column A character with the name of the column in the ecosystems dataframe that contains the class names to become the names of the vector. The options are "EFG", "EFG_Name", or "EFG_Code"
+#' @param naming_column A character with the name of the column in the ecosystems
+#'   dataframe that contains the class names to become the names of the vector. The
+#'   options are `"efg"`, `"efg_name"`, `"efg_code"` or `"efg_pixel_value"`.
+#' @inheritParams geco_efg_data
 #'
 #' @param ... additional arguments to pass to scale_colour_manual
 #'
+#' @return A ggplot2 discrete colour scale.
+#' 
 #' @importFrom ggplot2 scale_colour_manual
 #'
 #' @export
 #' @examples
-#' dat <- data.frame(EFG = c("T1.1 Tropical/Subtropical lowland rainforests",
+#' dat <- data.frame(efg = c("T1.1 Tropical/Subtropical lowland rainforests",
 #' "T1.2 Tropical/Subtropical dry forests and thickets",
 #' "T1.3 Tropical/Subtropical montane rainforests"),
 #' code = c('T1.1', 'T1.2', 'T1.3'),
@@ -152,15 +192,77 @@ geco_ecosystem <- function(naming_column = "EFG", view = FALSE){
 #' y = c(1, 2, 3))
 #'
 #' library(ggplot2)
-#' ggplot(dat, aes(x = x, y = y, colour = EFG)) +
+#' ggplot(dat, aes(x = x, y = y, colour = efg)) +
 #' geom_point() +
-#' scale_colour_ecosystem()
+#' scale_colour_efg()
 #'
 #' ggplot(dat, aes(x = x, y = y, colour = code)) +
 #' geom_point() +
-#' scale_colour_ecosystem(naming_column = "EFG_Code")
-scale_colour_ecosystem <- function(..., naming_column = "EFG"){
+#' scale_colour_efg(naming_column = "efg_code")
+scale_colour_efg <- function(..., naming_column = "efg", version = NULL){
+  
+  scale_colour_manual(..., values = geco_efg(naming_column, version = version))
+  
+}
 
-  scale_colour_manual(..., values = geco_ecosystem(naming_column))
 
+#' Setup biome colour palette for ggplot2
+#'
+#' @param naming_column A character with the name of the column in the biome
+#'   dataframe that contains the class names to become the names of the vector. The
+#'   options are `"biome"`, `"biome_name"`, `"biome_code"` or `"biome_pixel_value"`.
+#'   `"biome_pixel_value"` only works if the plotted variable is a factor or character,
+#'   not an integer.
+#' @inheritParams geco_efg_data
+#'
+#' @param ... additional arguments to pass to scale_colour_manual
+#'
+#' @return A ggplot2 discrete colour scale.
+#'
+#' @importFrom ggplot2 scale_colour_manual
+#'
+#' @export
+#' @examples
+#' dat <- data.frame(biome_code = c("T1", "T2", "T3", "M1"),
+#'                   x = 1:4, y = 1:4)
+#'
+#' library(ggplot2)
+#' ggplot(dat, aes(x = x, y = y, colour = biome_code)) +
+#'   geom_point(size = 4) +
+#'   scale_colour_biome(naming_column = "biome_code")
+scale_colour_biome <- function(..., naming_column = "biome", version = NULL) {
+  
+  scale_colour_manual(..., values = geco_biome(naming_column, version = version))
+  
+}
+
+
+#' Setup realm colour palette for ggplot2
+#'
+#' @param naming_column A character with the name of the column in the realm
+#'   dataframe that contains the class names to become the names of the vector. The
+#'   options are `"realm"`, `"realm_name"`, `"realm_code"` or `"realm_pixel_value"`.
+#'   `"realm_pixel_value"` only works if the plotted variable is a factor or character,
+#'   not an integer.
+#' @inheritParams geco_efg_data
+#'
+#' @param ... additional arguments to pass to scale_colour_manual
+#'
+#' @return A ggplot2 discrete colour scale.
+#'
+#' @importFrom ggplot2 scale_colour_manual
+#'
+#' @export
+#' @examples
+#' dat <- data.frame(realm_code = c("T", "F", "M", "TF"),
+#'                   x = 1:4, y = 1:4)
+#'
+#' library(ggplot2)
+#' ggplot(dat, aes(x = x, y = y, colour = realm_code)) +
+#'   geom_point(size = 4) +
+#'   scale_colour_realm(naming_column = "realm_code")
+scale_colour_realm <- function(..., naming_column = "realm", version = NULL) {
+  
+  scale_colour_manual(..., values = geco_realm(naming_column, version = version))
+  
 }

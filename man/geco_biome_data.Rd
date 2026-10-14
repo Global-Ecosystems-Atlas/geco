@@ -4,16 +4,36 @@
 \alias{geco_biome_data}
 \title{Get the Global Ecosystems Atlas biome dataframe}
 \usage{
-geco_biome_data(url = NULL)
+geco_biome_data(version = NULL, base_url = geco_default_base_url)
 }
 \arguments{
-\item{url}{The url to the biome dataframe. If NULL, it will use the default url for the look up table in the Global Ecosystems Atlas metadata repository. The url must be a csv file with the same format as the default url. This is a backup argument incase the github url changes before we can update the package.}
+\item{version}{\code{NULL}, or a character with the name of a version folder of the
+metadata repository, for example \code{"v1_0_0"} (note the underscores).
+\itemize{
+\item \code{NULL} (the default) uses the newest version bundled with the package. This
+works offline and gives the same result for a given version of \code{geco}.
+\item \code{"latest"} downloads the most recent files from the metadata repository.
+This needs an internet connection and may differ from the bundled data.
+\item Any other version folder name is read from the package if it is bundled
+(see \code{\link[=geco_versions]{geco_versions()}}), and downloaded otherwise.
+}}
+
+\item{base_url}{A character with the base url of the metadata repository. It is only
+used when files are downloaded. Files are read from
+\verb{<base_url>/colour_palettes/<version>/} and \verb{<base_url>/pixel_values/<version>/}.
+This is a backup argument in case the repository moves before the package is
+updated.}
 }
 \value{
-A dataframe
+A data frame with one row per biome. Columns are \code{biome}, \code{biome_code},
+\code{biome_name}, \code{biome_hex_code}, \code{biome_rgb_code} and \code{biome_pixel_value}. The
+\code{NODATA} and \code{NOTREF} rows are included.
 }
 \description{
-This function returns a dataframe of the biome data from the Global Ecosystems Atlas. It has the pixel values, the colours, the biome name and code as per the Global Ecosystem Typology.
+Returns the biome names, codes, colours and pixel values from the Global
+Ecosystem Typology, as used in the Global Ecosystems Atlas. The data come from the
+colour palette and pixel value files of the Atlas metadata repository, joined by
+\code{biome_code}.
 }
 \examples{
 geco_biome_data()
