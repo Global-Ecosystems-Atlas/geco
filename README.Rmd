@@ -13,7 +13,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-# geco: An R colour package for mapping global ecosystems
+# geco: An R package for visualising global ecosystems
 
 <!-- badges: start -->
 <!-- badges: end -->
@@ -21,6 +21,8 @@ knitr::opts_chunk$set(
 `geco` is the R colour package for Global ECOsystems mapping from the Global Ecosystems Atlas project. It provides easy access to the numeric ID values (pixel values) and colours assigned to classes in the [Global Ecosystem Typology](https://global-ecosystems.org/) by the [Global Ecosystems Atlas](https://globalecosystemsatlas.org/) initiative. Using the same ID values and colours across maps makes maps produced by different groups easier to interpret and compare.
 
 The typology has three levels: ecosystem functional groups (EFGs, level 3), biomes (level 2) and realms (level 1). `geco` supports all three. The information comes from the Global Ecosystems Atlas [metadata repository](https://github.com/Global-Ecosystems-Atlas/metadata) on GitHub, and a snapshot of it is bundled with the package.
+
+See `vignette("geco")` for a full tutorial, including how to use pixel values and how to do the same for EFGs and realms.
 
 `geco` is under development and we would appreciate feedback and notification of errors. Please [open an issue](https://github.com/Global-Ecosystems-Atlas/geco/issues).
 
@@ -40,47 +42,97 @@ Each level of the typology has the same set of functions, where `{level}` is `ef
 | Function | Returns |
 |----|----|
 | `geco_{level}_data()` | A data frame of names, codes, pixel values and colours |
-| `geco_{level}()` | A named vector of hex colour codes. Use `view = TRUE` to plot the colours |
-| `scale_colour_{level}()` | A ggplot2 colour scale |
+| `geco_{level}()` | A named vector of hex colour codes. Use `view = TRUE` to plot the colours, `include_special = FALSE` to drop `NODATA` and `NOTREF`, and `biome` or `realm` to subset |
+| `scale_colour_{level}()`, `scale_fill_{level}()` | ggplot2 colour and fill scales (`scale_color_{level}()` also works) |
+
+Other functions:
+
+| Function | Returns |
+|----|----|
 | `geco_lookup()` | A table with the EFG, biome and realm of every EFG, with pixel values and codes |
+| `geco_translate()` | A vector translated between pixel values, codes, names and hex colours, to the same or a coarser level |
+| `geco_versions()` | The versions of the metadata that are bundled. Also provides access to the latest version but this requires internet |
+| `geco_coltab()` | A colour table (value, red, green, blue, alpha) for raster software |
+| `geco_blue()`, `geco_purple()`, `geco_green()`, `geco_orange()`, `geco_ramp()` | Continuous colour ramps where the end colours are associated with EFGs |
+| `scale_colour_geco_c()`, `scale_fill_geco_c()` | ggplot2 scales using the continuous colour ramps |
+| `geco_discrete()` | A discrete palette of up to 10 colours associated with EFGs that stay distinguishable under colour vision deficiency |
+| `scale_colour_geco_d()`, `scale_fill_geco_d()` | ggplot2 scales using the discrete palette |
 
-## Pixel values and look up tables
+## Examples
 
-To access the pixel values, names, codes and colours of the realms:
-
-```{r realm-data}
+```{r load-geco}
 library(geco)
-
-geco_realm_data()
 ```
 
-To convert between levels, `geco_lookup()` gives the biome and realm of every EFG, with the pixel values, codes and names for each level:
+### Look up tables
+
+To access the pixel values, names, codes and colours, use `geco_{level}_data()`, where `{level}` is `efg`, `biome` or `realm`. The output is a dataframe with one row per class, and columns for the pixel value, code, name and hex colour code. The `NODATA` and `NOTREF` classes are included.
+
+```{r realm-data}
+geco_realm_data() |> head(n = 4)
+```
+
+`geco_lookup()` gives the biome and realm of every EFG, with the pixel values, codes and names for each level.
 
 ```{r lookup}
-lookup <- geco_lookup()
-
-head(lookup)
+geco_lookup() |> head(n = 4)
 ```
 
 The data include two special classes: `NODATA` (no data, pixel value 0) and `NOTREF` (not referable to the typology, pixel value 255).
 
-## Colours
+`geco_translate()` translates a vector from one column of these tables to another, for example from EFG pixel values to biome codes:
+
+```{r translate}
+geco_translate(c(1, 4, 120), from = "efg_pixel_value", to = "biome_code")
+
+library(dplyr)
+dat <- data.frame(
+  efg_code = c("T1.1", "T7.4", "M1.2")
+)
+
+dat |>
+  mutate(efg_pixel_value = geco_translate(efg_code, from = "efg_code", to = "efg_pixel_value"),
+         efg_name = geco_translate(efg_code, from = "efg_code", to = "efg_name"),
+         realm_name = geco_translate(efg_code, from = "efg_code", to = "realm_name"))
+```
+
+### Colours
 
 The colour palettes are named vectors of hex codes. By default the vector is named with the long class name, but the codes or pixel values can be used instead:
 
 ```{r palette}
-head(geco_biome())
+geco_biome() |> head()
 
-head(geco_biome("biome_code"))
+geco_biome("biome_code") |> head()
 ```
 
-To see the colours, use `view = TRUE`:
+You can use this named vector directly in ggplot2 with `scale_colour_manual()` or `scale_fill_manual()`.
+```{r ggplot0, fig.height = 3}
+library(ggplot2)
 
-```{r palette-view, fig.height = 6}
-invisible(geco_biome(view = TRUE))
+dat <- data.frame(
+  biome_code = c("T1", "T4", "T5", "M1", "F1"),
+  x = 1:5,
+  y = 1:5
+)
+
+ggplot(dat, aes(x, y, colour = biome_code)) +
+  geom_point(size = 5) +
+  scale_colour_manual(values = geco_biome("biome_code")) + 
+  theme_bw()
 ```
 
-The palettes can be used directly in ggplot2 with the `scale_colour_{level}()` functions:
+To get the colours of only one biome or one realm, you can subset the EFG colours by biome or realm, and the biome colours by realm. Visualise the colours with `view = TRUE`. Here, `invisible()` is used to stop the named vector of hex codes being printed.
+
+```{r subset}
+geco_efg("efg_code", biome = "T1", view = TRUE) |> invisible()
+```
+
+The full lists of colours for each level of the typology are provided at the end of this document.
+
+
+### Ggplot integration
+The palettes can be used directly in ggplot2 with the `scale_colour_{level}()` functions. By deafult, the naming column is the long name, but you can use `naming_column` to change it to the code or pixel value. The `scale_fill_{level}()` functions do the same for fills.
 
 ```{r ggplot, fig.height = 3}
 library(ggplot2)
@@ -93,10 +145,49 @@ dat <- data.frame(
 
 ggplot(dat, aes(x, y, colour = biome_code)) +
   geom_point(size = 5) +
-  scale_colour_biome(naming_column = "biome_code")
+  scale_colour_biome(naming_column = "biome_code") + 
+  theme_bw()
 ```
 
-See `vignette("geco")` for a full tutorial, including how to use pixel values and how to do the same for EFGs and realms.
+
+### Raster colour tables
+
+`geco_coltab()` returns the colours in the form raster software uses to colour a map of pixel values. It is a plain data frame, so `geco` does not depend on any raster package.
+
+```{r coltab}
+head(geco_coltab("efg"), n = 3)
+```
+
+### General colour palettes (continuous and discrete)
+
+There are also a series of other colour palettes available for continuous and discrete variables which are not EFGs, biomes, or realms. All these palettes use colours associated with EFGs, so they provide consistency in the visualisations.
+
+`geco_blue()`, `geco_purple()`, `geco_green()` and `geco_orange()` return a ramp of `n` colours between the colours of two EFGs, with `reverse = TRUE` to flip it. Use them for continuous variables in ggplot2 with `scale_fill_geco_c()` and `scale_colour_geco_c`.
+
+<img src="man/figures/palette-ramps.png" alt="Four colour ramps of nine steps: blue, purple, green and orange" width="70%" />
+
+```{r ramps}
+geco_purple(5)
+geco_ramp("purple", 3, reverse = TRUE)
+
+ggplot(faithfuld, aes(waiting, eruptions, fill = density)) +
+  geom_raster() +
+  scale_fill_geco_c("purple") + 
+  theme_bw()
+```
+
+`geco_discrete()` returns up to 10 EFG colours chosen to stay distinguishable under simulated colour vision deficiency. The palettes are nested, so `geco_discrete(4)` is the first four colours of `geco_discrete(10)`. Use them for discrete variables in ggplot2 with `scale_fill_geco_d()` and `scale_colour_geco_d()`.
+
+<img src="man/figures/palette-discrete.png" alt="Ten discrete colours chosen to stay distinguishable under colour vision deficiency, labelled with their EFG codes" width="80%" />
+
+```{r discrete}
+geco_discrete(4)
+
+ggplot(mpg, aes(class, fill = class)) +
+  geom_bar() +
+  scale_fill_geco_d() + 
+  theme_bw()
+```
 
 ## Versions and internet access
 
@@ -115,3 +206,12 @@ geco_efg_data(version = "latest")
 ## Data source and licence
 
 The pixel values and colour palettes are from the Global Ecosystems Atlas [metadata repository](https://github.com/Global-Ecosystems-Atlas/metadata), which is licensed under a [Creative Commons Attribution 4.0 International License](http://creativecommons.org/licenses/by/4.0/). Please attribute the Global Ecosystems Atlas when you use them.
+
+## Full list of colours
+The full lists of colours for each level of the typology are shown here.
+
+<img src="man/figures/palette-efg.png" alt="Colours of the 110 ecosystem functional groups and the two special classes, with hex codes" width="100%" />
+
+<img src="man/figures/palette-biome.png" alt="Colours of the 27 biomes and the two special classes, with hex codes" width="100%" />
+
+<img src="man/figures/palette-realm.png" alt="Colours of the 12 realms and the two special classes, with hex codes" width="100%" />

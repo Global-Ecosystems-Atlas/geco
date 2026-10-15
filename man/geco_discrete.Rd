@@ -7,7 +7,6 @@
 geco_discrete(
   n = 10,
   palette = names(geco_discrete_palettes),
-  naming_column = c("efg", "efg_name", "efg_code", "efg_pixel_value"),
   view = FALSE,
   version = NULL
 )
@@ -17,9 +16,6 @@ geco_discrete(
 palette (10 for \code{"distinct"}).}
 
 \item{palette}{Name of the discrete palette. Currently only \code{"distinct"}.}
-
-\item{naming_column}{Column used to name the vector: one of \code{"efg"},
-\code{"efg_name"}, \code{"efg_code"} or \code{"efg_pixel_value"}.}
 
 \item{view}{If \code{TRUE}, draw the colours.}
 
@@ -35,14 +31,14 @@ This needs an internet connection and may differ from the bundled data.
 }}
 }
 \value{
-A named character vector of \code{n} hex colours (\verb{#RRGGBB}), in nesting
-order.
+A character vector of \code{n} hex colours (\verb{#RRGGBB}), in nesting order.
+It has no names.
 }
 \description{
-Returns the first \code{n} colours of a discrete palette made of EFG
-colours. The palettes are nested: the colours of a smaller palette are the
-first colours of a larger one, so adding a class never changes the colours
-already used.
+Returns the first \code{n} colours of a discrete palette. The
+palettes are nested: the colours of a smaller palette are the first colours
+of a larger one, so adding a category never changes the colours already
+used.
 
 The \code{"distinct"} palette (the only one so far, with up to 10 colours) was
 chosen so that its colours stay distinguishable under simulated
@@ -53,6 +49,5 @@ The selection depends on the colours in metadata version 1.0.0.
 }
 \examples{
 geco_discrete(4)
-geco_discrete(6, naming_column = "efg_code")
 geco_discrete(10, view = TRUE)
 }

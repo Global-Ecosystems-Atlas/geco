@@ -1,9 +1,9 @@
-test_that("geco_discrete() returns n named hex colours", {
+test_that("geco_discrete() returns n unnamed hex colours", {
   for (n in 1:10) {
     pal <- geco_discrete(n)
     expect_type(pal, "character")
     expect_length(pal, n)
-    expect_false(anyNA(names(pal)))
+    expect_null(names(pal))
     expect_true(all(grepl("^#[0-9A-F]{6}$", pal)))
   }
 })
@@ -15,11 +15,10 @@ test_that("smaller palettes are nested in larger ones", {
   }
 })
 
-test_that("colours are unique and are EFG colours", {
-  pal <- geco_discrete(10, naming_column = "efg_code")
+test_that("colours are unique and are Atlas colours", {
+  pal <- geco_discrete(10)
   expect_false(anyDuplicated(pal) > 0)
-  expect_identical(pal, geco_efg("efg_code")[names(pal)])
-  expect_false(any(c("NODATA", "NOTREF") %in% names(pal)))
+  expect_true(all(pal %in% geco_efg()))
 })
 
 test_that("the distinct palette has the expected colours in version 1.0.0", {
@@ -27,17 +26,6 @@ test_that("the distinct palette has the expected colours in version 1.0.0", {
     unname(geco_discrete(10, version = "v1_0_0")),
     c("#5E4300", "#C0B5FF", "#F2D918", "#008767", "#704F99",
       "#D36E00", "#93D699", "#8782D2", "#886716", "#AA005F")
-  )
-})
-
-test_that("naming_column sets the names", {
-  expect_identical(
-    names(geco_discrete(3, naming_column = "efg_code")),
-    c("T5.5", "M1.4", "S1.2")
-  )
-  expect_identical(
-    unname(names(geco_discrete(2, naming_column = "efg_pixel_value"))),
-    as.character(geco_translate(c("T5.5", "M1.4"), "efg_code", "efg_pixel_value"))
   )
 })
 
@@ -62,7 +50,6 @@ test_that("geco_discrete() checks its arguments", {
   expect_error(geco_discrete(c(2, 3)), class = "geco_error_discrete_n")
   expect_error(geco_discrete("a"), class = "geco_error_discrete_n")
   expect_error(geco_discrete(3, palette = "other"), class = "rlang_error")
-  expect_error(geco_discrete(3, naming_column = "biome"), class = "rlang_error")
   expect_error(geco_discrete(3, view = NA), "TRUE")
 })
 

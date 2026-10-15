@@ -14,4 +14,5 @@ colours_2.tif
 inst/doc
 vignettes/*.html
 /doc/
+/docs/
 /Meta/

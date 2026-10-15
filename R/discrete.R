@@ -1,4 +1,4 @@
-# Discrete palettes: sets of EFG colours chosen to stay distinguishable for
+# Discrete palettes: sets of Atlas colours (stored as the codes of the EFGs that use them) chosen to stay distinguishable for
 # people with colour vision deficiency.
 #
 # Each palette is a character vector of EFG codes in nesting order: the first n
@@ -16,10 +16,10 @@ geco_discrete_palettes <- list(
 
 #' Discrete colour palettes
 #'
-#' @description Returns the first `n` colours of a discrete palette made of EFG
-#'   colours. The palettes are nested: the colours of a smaller palette are the
-#'   first colours of a larger one, so adding a class never changes the colours
-#'   already used.
+#' @description Returns the first `n` colours of a discrete palette. The
+#'   palettes are nested: the colours of a smaller palette are the first colours
+#'   of a larger one, so adding a category never changes the colours already
+#'   used.
 #'
 #'   The `"distinct"` palette (the only one so far, with up to 10 colours) was
 #'   chosen so that its colours stay distinguishable under simulated
@@ -31,42 +31,39 @@ geco_discrete_palettes <- list(
 #' @param n Number of colours: a single whole number from 1 to the size of the
 #'   palette (10 for `"distinct"`).
 #' @param palette Name of the discrete palette. Currently only `"distinct"`.
-#' @param naming_column Column used to name the vector: one of `"efg"`,
-#'   `"efg_name"`, `"efg_code"` or `"efg_pixel_value"`.
 #' @param view If `TRUE`, draw the colours.
 #' @inheritParams geco_efg_data
 #'
-#' @return A named character vector of `n` hex colours (`#RRGGBB`), in nesting
-#'   order.
+#' @return A character vector of `n` hex colours (`#RRGGBB`), in nesting order.
+#'   It has no names.
 #' @export
 #' @examples
 #' geco_discrete(4)
-#' geco_discrete(6, naming_column = "efg_code")
 #' geco_discrete(10, view = TRUE)
 geco_discrete <- function(n = 10,
                           palette = names(geco_discrete_palettes),
-                          naming_column = c("efg", "efg_name", "efg_code", "efg_pixel_value"),
                           view = FALSE,
                           version = NULL) {
 
   palette <- rlang::arg_match(palette, names(geco_discrete_palettes))
-  naming_column <- rlang::arg_match(naming_column)
   check_bool(view)
 
   codes <- geco_discrete_palettes[[palette]]
   check_discrete_n(n, max = length(codes), palette = palette)
 
   dat <- geco_palette_data("efg", version = version, include_special = FALSE)
-  dat <- dat[match(codes[seq_len(n)], dat$efg_code), , drop = FALSE]
-  vect <- make_palette_vector(dat, naming_column, "efg_hex_code")
+  hex <- dat$efg_hex_code[match(codes[seq_len(n)], dat$efg_code)]
 
   if (view) {
-    plot_geco_palette(dat, naming_column, "efg_hex_code",
-                      title = paste0("Global Ecosystems Atlas discrete palette: ", palette),
-                      y_label = "Ecosystems")
+    plot_geco_palette(
+      data.frame(colour = as.character(seq_len(n)), hex_code = hex),
+      "colour", "hex_code",
+      title = paste0("Global Ecosystems Atlas discrete palette: ", palette),
+      y_label = "Colour"
+    )
   }
 
-  vect
+  hex
 }
 
 check_discrete_n <- function(n, max, palette, call = rlang::caller_env()) {
