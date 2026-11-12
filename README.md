@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# geco: An R package for visualising global ecosystems
+# geco: An R package for visualising global ecosystems <img src="man/figures/geco-hex.png" align="right" width = 120 />
 
 <!-- badges: start -->
 <!-- badges: end -->
@@ -330,6 +330,16 @@ repository](https://github.com/Global-Ecosystems-Atlas/metadata), which
 is licensed under a [Creative Commons Attribution 4.0 International
 License](http://creativecommons.org/licenses/by/4.0/). Please attribute
 the Global Ecosystems Atlas when you use them.
+
+## Acknowledgements
+
+This work is part of the [Global Ecosystems
+Atlas](https://globalecosystemsatlas.org/) initiative and uses code and
+data produced by the [Global Ecology
+Lab](https://www.globalecologylab.org/) at James Cook University.
+
+Hugh thank-you to the talented [Eleanor
+Stern](https://github.com/erstern) for the hex logo.
 
 ## Full list of colours
 
