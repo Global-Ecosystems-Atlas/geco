@@ -132,20 +132,9 @@ geco_translate(c(1, 4, 120), from = "efg_pixel_value", to = "biome_code")
 #> [1] "T1" "T1" "M1"
 
 library(dplyr)
-#> Warning: package 'dplyr' was built under R version 4.4.3
-#> 
-#> Attaching package: 'dplyr'
-#> The following objects are masked from 'package:stats':
-#> 
-#>     filter, lag
-#> The following objects are masked from 'package:base':
-#> 
-#>     intersect, setdiff, setequal, union
-dat <- data.frame(
+data.frame(
   efg_code = c("T1.1", "T7.4", "M1.2")
-)
-
-dat |>
+) |>
   mutate(efg_pixel_value = geco_translate(efg_code, from = "efg_code", to = "efg_pixel_value"),
          efg_name = geco_translate(efg_code, from = "efg_code", to = "efg_name"),
          realm_name = geco_translate(efg_code, from = "efg_code", to = "realm_name"))
@@ -162,7 +151,7 @@ vector is named with the long class name, but the codes or pixel values
 can be used instead:
 
 ``` r
-geco_biome() |> head()
+geco_biome() |> head(n = 4)
 #>                                   No data 
 #>                                 "#FFFFFF" 
 #>           T1 Tropical-subtropical forests 
@@ -170,15 +159,11 @@ geco_biome() |> head()
 #> T2 Temperate-boreal forests and woodlands 
 #>                                 "#007767" 
 #>       T3 Shrublands and shrubby woodlands 
-#>                                 "#00686F" 
-#>                T4 Savannas and grasslands 
-#>                                 "#FFC01C" 
-#>               T5 Deserts and semi-deserts 
-#>                                 "#DFB664"
+#>                                 "#00686F"
 
-geco_biome("biome_code") |> head()
-#>    NODATA        T1        T2        T3        T4        T5 
-#> "#FFFFFF" "#008452" "#007767" "#00686F" "#FFC01C" "#DFB664"
+geco_biome("biome_code") |> head(n = 4)
+#>    NODATA        T1        T2        T3 
+#> "#FFFFFF" "#008452" "#007767" "#00686F"
 ```
 
 You can use this named vector directly in ggplot2 with
@@ -186,15 +171,12 @@ You can use this named vector directly in ggplot2 with
 
 ``` r
 library(ggplot2)
-#> Warning: package 'ggplot2' was built under R version 4.4.3
 
-dat <- data.frame(
+data.frame(
   biome_code = c("T1", "T4", "T5", "M1", "F1"),
   x = 1:5,
   y = 1:5
-)
-
-ggplot(dat, aes(x, y, colour = biome_code)) +
+) |> ggplot(aes(x, y, colour = biome_code)) +
   geom_point(size = 5) +
   scale_colour_manual(values = geco_biome("biome_code")) + 
   theme_bw()
@@ -338,7 +320,7 @@ Atlas](https://globalecosystemsatlas.org/) initiative and uses code and
 data produced by the [Global Ecology
 Lab](https://www.globalecologylab.org/) at James Cook University.
 
-Hugh thank-you to the talented [Eleanor
+Huge thank-you to the talented [Eleanor
 Stern](https://github.com/erstern) for the hex logo.
 
 ## Full list of colours
