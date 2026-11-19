@@ -204,14 +204,35 @@ To download the most recent files from the metadata repository instead, for exam
 geco_efg_data(version = "latest")
 ```
 
-## Data source and licence
+## Documentation
 
-The pixel values and colour palettes are from the Global Ecosystems Atlas [metadata repository](https://github.com/Global-Ecosystems-Atlas/metadata), which is licensed under a [Creative Commons Attribution 4.0 International License](http://creativecommons.org/licenses/by/4.0/). Please attribute the Global Ecosystems Atlas when you use them.
+* **Package tutorial:** Run `vignette("geco")` for a walkthrough of lookup tables, colour palettes, ggplot2 scales, raster colour tables, and version pinning.
+* **Function reference:** Run `help(package = "geco")` (or `?geco_efg`, `?geco_lookup`, etc.) in R to view help pages for individual functions.
+* **Metadata specifications and source files:** The pixel value and colour palette definitions, CSV files, and metadata documentation are maintained in the Global Ecosystems Atlas [metadata repository](https://github.com/Global-Ecosystems-Atlas/metadata).
+* **Project and typology background:** See the [Global Ecosystems Atlas](https://globalecosystemsatlas.org/) website and the [IUCN Global Ecosystem Typology](https://global-ecosystems.org/) for broader project documentation and typology descriptions.
+
+## Changelog
+
+Changes between versions of `geco` are recorded in [NEWS.md](NEWS.md) (also accessible in R via `news(package = "geco")`). Changes to the underlying pixel values and colour palettes are tracked in the [metadata repository](https://github.com/Global-Ecosystems-Atlas/metadata).
+
+## Issue tracking
+
+Please report bugs, request features, or share feedback by opening an issue in [GitHub Issues](https://github.com/Global-Ecosystems-Atlas/geco/issues). For issues related to the underlying pixel values or colour definitions themselves, please open an issue in the [metadata repository](https://github.com/Global-Ecosystems-Atlas/metadata/issues).
+
+## Licence and citation
+
+* **Code:** The R package code in this repository is released under [CC0 1.0 Universal (CC0 1.0) Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).
+* **Data:** The bundled and fetched data—including the colour palettes, pixel values, and lookup tables—are sourced from the Global Ecosystems Atlas [metadata repository](https://github.com/Global-Ecosystems-Atlas/metadata) and are licensed under a [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) licence.
+* **Citation:** To cite `geco` in publications, run `citation("geco")` in R. When reusing the colour palettes, pixel values, or lookup tables, please attribute the [Global Ecosystems Atlas](https://globalecosystemsatlas.org/).
+
+## Contact
+
+For questions about `geco`, please contact Dr Alys Young at [alys.young@jcu.edu.au](mailto:alys.young@jcu.edu.au).
 
 ## Acknowledgements
 This work is part of the [Global Ecosystems Atlas](https://globalecosystemsatlas.org/) initiative and uses code and data produced by the [Global Ecology Lab](https://www.globalecologylab.org/) at James Cook University.
 
-Huge thank-you to the talented [Eleanor Stern](https://github.com/erstern) for the hex logo.
+A huge thank-you to the talented [Eleanor Stern](https://github.com/erstern) for the hex logo.
 
 ## Full list of colours
 The full lists of colours for each level of the typology are shown here.
